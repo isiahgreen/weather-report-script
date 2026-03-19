@@ -1,0 +1,12 @@
+import requests
+import time
+
+city = "Atlanta"
+url = f"https://wttr.in/{city}?format=3"
+
+weather = requests.get(url).text
+
+with open("C:\\Scripts\\weather_log.txt", "a") as file:
+    file.write(weather + "\n")
+
+time.sleep(30)
